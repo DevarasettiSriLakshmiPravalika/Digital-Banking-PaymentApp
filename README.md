@@ -1,176 +1,124 @@
-# Digital Banking Payment Application
+# Digital Banking Payment App
 
-A full-stack digital banking application with user authentication, payment transfers, and admin management.
+A modern, full-stack digital banking platform for secure money transfers, deposits, and account management.
 
-## Tech Stack
-
-**Frontend:**
-- React (Vite)
-- React Router
-- Axios
-- Context API
-
-**Backend:**
-- Spring Boot 3.2.0
-- Spring Security
-- JWT Authentication
-- JPA/Hibernate
-- MySQL
+This project provides a robust foundation for a payment application, featuring a Spring Boot backend with JWT security and a responsive React frontend. It handles complex transaction logic, including atomic balance updates and role-based access control.
 
 ## Features
 
-### User Features
-- Register and Login
-- View Profile and Balance
-- Deposit Money
-- Transfer Money using Payment ID
-- View Transaction History
+### User Capabilities
+- **Authentication**: Secure registration and JWT-based login.
+- **Wallet Management**: Instant money deposits and real-time balance tracking.
+- **Transfers**: Seamless peer-to-peer transfers using unique Payment IDs.
+- **History**: Detailed transaction logs for both incoming and outgoing payments.
 
 ### Admin Features
-- Hardcoded Login (username: admin, password: admin123)
-- View All Users
-- View All Transactions
-- Block/Unblock Users
-- View System Statistics
+- **Dashboard**: Comprehensive overview of all users and system transactions.
+- **User Management**: Ability to block/unblock accounts to ensure platform security.
+- **Analytics**: Real-time system statistics and user activity monitoring.
 
-## Setup Instructions
+## Tech Stack
 
-### Prerequisites
-- Java 17+
-- Maven
-- Node.js 18+
-- MySQL 8.0+
-
-### Database Setup
-
-1. Create MySQL database:
-```sql
-CREATE DATABASE banking_db;
-```
-
-2. Update database credentials in `backend/src/main/resources/application.properties` if needed:
-```properties
-spring.datasource.username=root
-spring.datasource.password=root
-```
-
-### Backend Setup
-
-1. Navigate to backend directory:
-```bash
-cd backend
-```
-
-2. Build and run:
-```bash
-mvn clean install
-mvn spring-boot:run
-```
-
-Backend will run on `http://localhost:8080`
-
-### Frontend Setup
-
-1. Navigate to frontend directory:
-```bash
-cd frontend
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run development server:
-```bash
-npm run dev
-```
-
-Frontend will run on `http://localhost:5173`
-
-## API Endpoints
-
-### Authentication
-- `POST /auth/register` - Register new user
-- `POST /auth/login` - Login user/admin
-
-### User Endpoints (Requires USER role)
-- `GET /user/profile` - Get user profile
-- `POST /user/deposit` - Deposit money
-- `POST /user/transfer` - Transfer money
-- `GET /user/transactions` - Get transaction history
-
-### Admin Endpoints (Requires ADMIN role)
-- `GET /admin/users` - Get all users
-- `GET /admin/transactions` - Get all transactions
-- `PUT /admin/block/{userId}` - Block user
-- `PUT /admin/unblock/{userId}` - Unblock user
-- `GET /admin/stats` - Get system statistics
-
-## Default Admin Credentials
-- Username: `admin`
-- Password: `admin123`
+- **Backend**: Java 17, Spring Boot 3.2, Spring Security, JPA/Hibernate
+- **Frontend**: React 19, Vite, React Router, Axios, Context API
+- **Database**: MySQL 8.0
+- **Security**: JWT (JSON Web Token), BCrypt password hashing
 
 ## Project Structure
 
-```
-backend/
-├── src/main/java/com/banking/paymentapp/
-│   ├── entity/          # JPA Entities
-│   ├── dto/             # Data Transfer Objects
-│   ├── repository/      # JPA Repositories
-│   ├── service/         # Business Logic
-│   ├── controller/      # REST Controllers
-│   ├── security/        # JWT & Security Config
-│   └── config/          # Application Config
-
-frontend/
-├── src/
-│   ├── components/      # Reusable Components
-│   ├── pages/           # Page Components
-│   ├── context/         # React Context
-│   ├── services/        # API Services
-│   └── App.jsx          # Main App Component
+```text
+├── backend/            # Spring Boot Application
+│   ├── src/main/java   # Business logic, Security, and REST Controllers
+│   └── src/resources   # Database & JWT configurations
+├── frontend/           # React SPA
+│   ├── src/components  # Reusable UI components
+│   ├── src/pages       # Dashboard and Auth views
+│   └── src/services    # API integration (Axios)
+└── database/           # SQL schema and initialization scripts
 ```
 
-## Key Features Implementation
+## Getting Started
 
-### Payment Transfer Logic
-- Validates amount > 0
-- Checks sender is not blocked
-- Prevents self-transfer
-- Validates receiver payment ID
-- Checks sufficient balance
-- Uses @Transactional for atomic operations
-- Creates transaction records
+### Prerequisites
+- Java 17 or higher
+- Node.js 18+
+- MySQL 8.0+
+- Maven
 
-### Security
-- JWT-based authentication
-- BCrypt password encoding
-- Role-based access control (USER/ADMIN)
-- Protected routes on frontend
-- CORS configuration for frontend
+### Database Setup
+1. Create a database named `banking_db`:
+   ```sql
+   CREATE DATABASE banking_db;
+   ```
+2. The schema will be automatically generated by Hibernate on first run, or you can manually initialize it using `database/schema.sql`.
 
-### Database Schema
-- `users` table with unique email, account_number, and payment_id
-- `transactions` table with foreign keys to users
-- Auto-generated IDs and timestamps
+### Backend Installation
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Configure your database credentials in `src/main/resources/application.properties`.
+3. Build and run:
+   ```bash
+   mvn clean install
+   mvn spring-boot:run
+   ```
+The API will be available at `http://localhost:8080`.
 
-## Testing
+### Frontend Installation
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+The application will be accessible at `http://localhost:5173`.
 
-1. Register a new user
-2. Login with user credentials
-3. Deposit money
-4. Register another user
-5. Transfer money using payment ID
-6. Login as admin (admin/admin123)
-7. View users and transactions
-8. Block/Unblock users
+## Configuration
 
-## Notes
+The following properties in `backend/src/main/resources/application.properties` are essential:
 
-- Payment IDs are auto-generated as PAY10001, PAY10002, etc.
-- Account numbers are auto-generated with timestamp
-- Admin login is hardcoded and not stored in database
-- All monetary values are stored as Double
-- Transactions are atomic using Spring @Transactional
+| Property | Description | Default |
+|----------|-------------|---------|
+| `spring.datasource.url` | JDBC connection string | `jdbc:mysql://localhost:3306/banking_db` |
+| `spring.datasource.username` | Database username | `root` |
+| `jwt.secret` | Secret key for token signing | (Pre-configured) |
+| `jwt.expiration` | Token validity in ms | `86400000` (24h) |
+
+## API Reference
+
+### Authentication
+- `POST /auth/register` - Create a new user account
+- `POST /auth/login` - Authenticate and receive JWT
+
+### User Operations (Requires USER role)
+- `GET /user/profile` - Retrieve current user details
+- `POST /user/deposit` - Add funds to account
+- `POST /user/transfer` - Send money to another user via Payment ID
+- `GET /user/transactions` - Fetch transaction history
+
+### Administration (Requires ADMIN role)
+- `GET /admin/users` - List all registered users
+- `GET /admin/transactions` - Monitor all platform transactions
+- `PUT /admin/block/{userId}` - Suspend a user account
+- `GET /admin/stats` - View system-wide metrics
+
+**Default Admin Credentials:**
+- Email: `admin`
+- Password: `admin123`
+
+## Development
+
+- **Transaction Integrity**: The system uses `@Transactional` to ensure atomic operations during money transfers, preventing data inconsistency.
+- **Security**: Routes are protected both at the API level (Spring Security) and the UI level (Protected Components).
+- **Auto-generation**: Payment IDs (e.g., `PAY10001`) and Account Numbers are automatically assigned upon registration.
+
+## License
+
+This project is open-source. Please check the repository for license details.
